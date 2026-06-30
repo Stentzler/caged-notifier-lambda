@@ -74,6 +74,10 @@ Slack notifications use Slack Bot API `chat.postMessage`:
 }
 ```
 
+For v1, the Slack channel ID is sent directly in the payload. Channel IDs are
+configuration, not secrets; keep Slack bot tokens in Secrets Manager, but do
+not store channel IDs there unless a destination must be hidden.
+
 Email notifications use AWS SES plain text email:
 
 ```json
@@ -95,6 +99,13 @@ The Slack bot token is read from AWS Secrets Manager. The secret value must be:
 
 The SES sender address is configured by `SES_FROM_ADDRESS` and must be verified
 in SES for the target AWS account and region.
+
+V1 uses one Slack bot token per Lambda environment, configured by
+`SLACK_BOT_TOKEN_SECRET_NAME`. The notification payload should not include a
+secret name or token. If multiple Slack bots are needed later, add a safe alias
+field such as `"bot": "processing"` and resolve that alias to an approved secret
+name inside the Lambda or a configuration store. Do not accept raw secret names
+from event payloads.
 
 ## Failure Handling
 
@@ -153,3 +164,8 @@ The `zip_path` input must match the artifact created by `make package`.
 This repository should contain only Lambda application code. Infrastructure as
 Code should live in the global IaC repository, and shared utilities should live
 in `serverless-toolkit`.
+
+Future improvement: support destination aliases such as `caged-process` in the
+payload and resolve them to provider-specific destinations through a small
+configuration store. Prefer DynamoDB if destinations will be managed or changed
+often; SSM Parameter Store is acceptable for a small, mostly static mapping.
