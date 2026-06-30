@@ -1,8 +1,9 @@
-# Boilerplate Lambda
+# CAGED Notifier Lambda
 
-Base template for CAGED Python Lambda repositories packaged as ZIP artifacts.
+CAGED notification Lambda packaged as a Python ZIP artifact. The Lambda is the
+single outbound notification boundary for CAGED workflows.
 
-The template follows the same repository contract used by the project Lambdas:
+This repository follows the same contract used by the other project Lambdas:
 
 - Python 3.14
 - `uv` for dependency management
@@ -18,6 +19,7 @@ The template follows the same repository contract used by the project Lambdas:
 ```text
 src/handler.py
 src/service.py
+src/providers.py
 src/settings.py
 src/exceptions.py
 tests/
@@ -42,14 +44,73 @@ Use `.env.example` as reference:
 
 ```env
 ENVIRONMENT=local
-SOURCE_NAME=boilerplate
-POWERTOOLS_SERVICE_NAME=boilerplate
+SOURCE_NAME=caged-notifier
+SLACK_BOT_TOKEN_SECRET_NAME=caged/notifier/slack-bot-token
+SES_FROM_ADDRESS=notifications@example.com
+SECRETS_CACHE_TTL_SECONDS=300
+POWERTOOLS_SERVICE_NAME=caged-notifier
 POWERTOOLS_LOG_LEVEL=INFO
 POWERTOOLS_LOG_EVENT=false
 ```
 
 Logging is handled by `serverless-toolkit`, which uses AWS Lambda Powertools to
 generate structured JSON logs.
+
+AWS service clients must come from `serverless-toolkit`; this repository should
+not create boto3 clients directly.
+
+## Notification Payloads
+
+SNS subscriptions should enable raw message delivery to SQS. The Lambda expects
+each SQS record body to be one notification JSON object.
+
+Slack notifications use Slack Bot API `chat.postMessage`:
+
+```json
+{
+  "action": "notify-slack",
+  "channel": "C0123456789",
+  "message": "CAGED processing finished successfully"
+}
+```
+
+Email notifications use AWS SES plain text email:
+
+```json
+{
+  "action": "send-email",
+  "to": ["ops@example.com"],
+  "subject": "CAGED processing finished",
+  "message": "CAGED processing finished successfully"
+}
+```
+
+The Slack bot token is read from AWS Secrets Manager. The secret value must be:
+
+```json
+{
+  "bot_token": "xoxb-..."
+}
+```
+
+The SES sender address is configured by `SES_FROM_ADDRESS` and must be verified
+in SES for the target AWS account and region.
+
+## Failure Handling
+
+The Lambda returns SQS partial batch failures:
+
+```json
+{
+  "batchItemFailures": [
+    {"itemIdentifier": "failed-message-id"}
+  ]
+}
+```
+
+Successful records are not retried. Failed records are retried by the SQS event
+source mapping and should move to the queue DLQ according to the queue redrive
+policy.
 
 ## Development
 
@@ -74,11 +135,8 @@ make package
 The package target creates:
 
 ```text
-dist/boilerplate-lambda.zip
+dist/caged-notifier-lambda.zip
 ```
-
-When this template is copied for a real Lambda, rename the project, deployment
-workflow values, function name, and ZIP artifact to match that Lambda.
 
 ## Deployment
 

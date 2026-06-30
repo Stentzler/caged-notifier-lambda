@@ -1,0 +1,8 @@
+{
+  "Records": [
+    {
+      "messageId": "local-slack-message-id",
+      "body": "{\"action\":\"notify-slack\",\"channel\":\"C0123456789\",\"message\":\"CAGED processing finished successfully\"}"
+    }
+  ]
+}

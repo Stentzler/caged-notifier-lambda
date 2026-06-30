@@ -60,7 +60,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "serverless-toolkit", git = "https://github.com/Stentzler/caged-serverless-toolkit.git?tag=v0.2.0" }]
+requires-dist = [{ name = "serverless-toolkit", git = "https://github.com/Stentzler/caged-serverless-toolkit.git?tag=v0.3.0" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -313,8 +313,8 @@ wheels = [
 
 [[package]]
 name = "serverless-toolkit"
-version = "0.2.0"
-source = { git = "https://github.com/Stentzler/caged-serverless-toolkit.git?tag=v0.2.0#a70a0589f8bfd16f5621431afcedf36ebaac033f" }
+version = "0.3.0"
+source = { git = "https://github.com/Stentzler/caged-serverless-toolkit.git?tag=v0.3.0#ccae5a836682a7a836d94993437d6dfb5d1d51d2" }
 dependencies = [
     { name = "aws-lambda-powertools" },
     { name = "boto3" },

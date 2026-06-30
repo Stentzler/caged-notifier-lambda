@@ -1,14 +1,14 @@
 [project]
 name = "caged-notifier-lambda"
 version = "0.1.0"
-description = "NotifierLambda"
+description = "CAGED notifier Lambda"
 requires-python = ">=3.14"
 dependencies = [
     "serverless-toolkit",
 ]
 
 [tool.uv.sources]
-serverless-toolkit = { git = "https://github.com/Stentzler/caged-serverless-toolkit.git", tag = "v0.2.0" }
+serverless-toolkit = { git = "https://github.com/Stentzler/caged-serverless-toolkit.git", tag = "v0.3.0" }
 
 [dependency-groups]
 dev = [

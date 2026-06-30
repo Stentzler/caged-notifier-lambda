@@ -21,8 +21,8 @@ package:
 		--target build \
 		--python .venv/bin/python \
 		.
-	cp -r src/* build/
-	cd build && zip -r ../dist/boilerplate-lambda.zip .
+	cp src/*.py build/
+	cd build && zip -r ../dist/caged-notifier-lambda.zip .
 
 clean:
 	rm -rf build dist .pytest_cache .ruff_cache

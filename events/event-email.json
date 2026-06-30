@@ -1,0 +1,8 @@
+{
+  "Records": [
+    {
+      "messageId": "local-email-message-id",
+      "body": "{\"action\":\"send-email\",\"to\":[\"ops@example.com\"],\"subject\":\"CAGED processing finished\",\"message\":\"CAGED processing finished successfully\"}"
+    }
+  ]
+}

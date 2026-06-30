@@ -1,4 +1,4 @@
-name: Deploy Boilerplate Lambda
+name: Deploy CAGED Notifier Lambda
 
 on:
   push:
@@ -6,12 +6,16 @@ on:
       - develop
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy-dev:
     uses: Stentzler/caged-lambda-cicd/.github/workflows/lambda-python-zip.yml@main
     with:
       environment_name: dev
-      function_name: caged-dev-boilerplate
+      function_name: caged-dev-notifier
       alias_name: dev
-      zip_path: dist/boilerplate-lambda.zip
+      zip_path: dist/caged-notifier-lambda.zip
     secrets: inherit
