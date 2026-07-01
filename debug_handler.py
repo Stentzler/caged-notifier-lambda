@@ -10,11 +10,11 @@ LOCAL_ENVIRONMENT_DEFAULTS = {
     "AWS_DEFAULT_REGION": "us-east-1",
     "ENVIRONMENT": "local",
     "SOURCE_NAME": "caged-notifier-local",
-    "SLACK_BOT_TOKEN_SECRET_NAME": "caged/notifier/slack-bot-token",
-    "SES_FROM_ADDRESS": "notifications@example.com",
+    "SLACK_BOT_TOKEN_SECRET_NAME": "",
+    "SES_FROM_ADDRESS": "teste@teste.com",
     "SECRETS_CACHE_TTL_SECONDS": "300",
     "POWERTOOLS_SERVICE_NAME": "caged-notifier-local",
-    "POWERTOOLS_LOG_LEVEL": "INFO",
+    "POWERTOOLS_LOG_LEVEL": "DEBUG",
     "POWERTOOLS_LOG_EVENT": "false",
 }
 
@@ -39,7 +39,7 @@ class LocalLambdaContext:
 
 
 def main() -> None:
-    event_path = PROJECT_ROOT / "events" / "event.json"
+    event_path = PROJECT_ROOT / "events" / "event-slack.json"
     event_text = event_path.read_text() if event_path.exists() else ""
     event = json.loads(event_text) if event_text.strip() else {}
 
